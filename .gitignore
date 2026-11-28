@@ -1,0 +1,13 @@
+# OS / Editor junk
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/
+
+# Python cache (for skill helper scripts)
+__pycache__/
+*.py[cod]
+
+# Local sync state
+.managed-skills.json
