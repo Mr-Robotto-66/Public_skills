@@ -1,0 +1,120 @@
+/* Neumorphic UI: design tokens and base rules.
+
+   Theme contract: light is the default; dark applies when <html data-theme="dark">.
+   The values below are the default amethyst palette. For another accent, re-derive
+   the lines marked "derive" (see SKILL.md, "Accent"). */
+
+:root {
+  color-scheme: light;
+
+  /* One surface for the page and for every raised or inset element. */
+  --surface: #e8e8ee;                       /* derive */
+
+  /* Shadow colors: light falls from the top-left, shade to the bottom-right. */
+  --neu-light: rgba(255, 255, 255, 0.8);
+  --neu-dark: rgba(163, 163, 175, 0.4);     /* derive */
+
+  /* Accent roles. One hex cannot do all three jobs, so each is checked separately. */
+  --accent: #b469e2;                        /* derive: fills and glows */
+  --accent-text: #8f28cf;                   /* derive: accent text, icons, focus ring (4.5:1 on --surface and --accent-tint) */
+  --on-accent: #1a1824;                     /* derive: text and icons on an --accent fill (4.5:1) */
+  --accent-tint: color-mix(in srgb, var(--accent) 12%, var(--surface));
+  --accent-glow: color-mix(in srgb, var(--accent) 35%, transparent);
+
+  /* Text, tinted toward the accent hue. All pass 4.5:1 on --surface. */
+  --text-primary: #2d2b3d;                  /* derive */
+  --text-secondary: #5a5870;                /* derive */
+  --text-muted: #68667c;                    /* derive */
+
+  /* Status colors, usable as text or icons on --surface (4.5:1). */
+  --success: #047854;
+  --warning: #9d5604;
+  --error: #ca2121;
+
+  /* Thin line for separating sections inside a panel. */
+  --divider: rgba(0, 0, 0, 0.06);
+
+  /* Shadows. Composed from the two shadow colors, so a theme only overrides those. */
+  --neu-shadow-raised-sm: -3px -3px 6px var(--neu-light), 3px 3px 6px var(--neu-dark);
+  --neu-shadow-raised: -6px -6px 12px var(--neu-light), 6px 6px 12px var(--neu-dark);
+  --neu-shadow-hover: -8px -8px 16px var(--neu-light), 8px 8px 16px var(--neu-dark);
+  --neu-shadow-inset: inset -4px -4px 8px var(--neu-light), inset 4px 4px 8px var(--neu-dark);
+
+  /* Shape */
+  --radius-sm: 10px;                        /* buttons, badges, icon buttons */
+  --radius-md: 12px;                        /* inputs, selects */
+  --radius-lg: 14px;                        /* cards, panels */
+  --radius-xl: 18px;                        /* modals */
+  --radius-pill: 999px;                     /* chips, tags */
+
+  /* Type */
+  --font-display: 'Outfit', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-mono: 'JetBrains Mono', 'Fira Code', Consolas, monospace;
+
+  /* Motion: named properties only, so layout changes never animate by accident. */
+  --neu-ease: cubic-bezier(0.4, 0, 0.2, 1);
+  --neu-transition:
+    box-shadow 0.2s var(--neu-ease),
+    background-color 0.2s var(--neu-ease),
+    color 0.2s var(--neu-ease),
+    transform 0.2s var(--neu-ease);
+}
+
+[data-theme="dark"] {
+  color-scheme: dark;
+
+  /* Medium-dark, so both shadow directions stay visible. */
+  --surface: #2d2839;                       /* derive */
+
+  --neu-light: rgba(60, 52, 78, 0.7);       /* derive */
+  --neu-dark: rgba(18, 14, 28, 0.5);        /* derive */
+
+  --accent: #c38ce9;                        /* derive */
+  --accent-text: #c38ce9;                   /* derive */
+  --on-accent: #1a1824;                     /* derive */
+
+  --text-primary: #ede8f5;                  /* derive */
+  --text-secondary: #b0a8c4;                /* derive */
+  --text-muted: #958ea9;                    /* derive */
+
+  --success: #10b981;
+  --warning: #f59e0b;
+  --error: #f26363;
+
+  --divider: rgba(255, 255, 255, 0.06);
+}
+
+/* ---- Base rules ---- */
+
+body {
+  background: var(--surface);
+  color: var(--text-primary);
+  font-family: var(--font-display);
+  font-size: 14px;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  transition: var(--neu-transition);
+}
+
+/* :where() keeps specificity at zero, so component styles override freely. */
+:where(button, input, select, textarea, a, summary, [role="button"], [tabindex]) {
+  transition: var(--neu-transition);
+}
+
+/* Keyboard focus: a solid outline in the readable accent. Leave it in place;
+   a low-opacity glow alone is not visible enough to follow. */
+:focus-visible {
+  outline: 2px solid var(--accent-text);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

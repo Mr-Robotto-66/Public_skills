@@ -6,8 +6,8 @@ A curated collection of reusable `SKILL.md` skills compatible with **Claude Code
 
 | Skill | Category | Description |
 |---|---|---|
-| [`neumorphic-ui`](skills/neumorphic-ui/SKILL.md) | Web / UI | Neumorphic (soft UI) design system with dual shadows and configurable accent palettes |
-| [`neumorphic-toggle`](skills/neumorphic-toggle/SKILL.md) | Web / UI | Drop-in neumorphic light/dark mode sky toggle (drifting clouds, sun, twinkling stars, textured moon) |
+| [`neumorphic-ui`](skills/neumorphic-ui/SKILL.md) | Web / UI | Neumorphic (soft UI) design system with copy-ready tokens for light and dark themes, dual-shadow depth, and an accessible palette derived from one accent color |
+| [`neumorphic-toggle`](skills/neumorphic-toggle/SKILL.md) | Web / UI | Drop-in neumorphic light/dark mode sky toggle (drifting clouds, sun, twinkling stars, textured moon) with saved preference and keyboard support |
 | [`pyt-params`](skills/pyt-params/SKILL.md) | ArcGIS Pro | Update ArcGIS Python Toolbox (`.pyt`) parameter help descriptions in companion XML metadata files |
 | [`pyt-reload`](skills/pyt-reload/SKILL.md) | ArcGIS Pro | Enforce the `importlib.reload()` hot-reload pattern in `.pyt` toolboxes so `.py` edits apply without restarting ArcGIS Pro |
 | [`network-project-to-local-first`](skills/network-project-to-local-first/SKILL.md) | Git Workflow | Convert an existing network-drive Git repo to a local-first `C:` clone + GitHub `origin` + pull-only network runtime checkout |
